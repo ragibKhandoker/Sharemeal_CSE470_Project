@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tank Survival 3D — Project Description</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Navigation ===== -->
+  <header class="nav">
+    <a href="#home" class="brand">🛡️ Tank Survival 3D</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    <nav id="navLinks">
+      <a href="#overview">Overview</a>
+      <a href="#features">Features</a>
+      <a href="#architecture">How it works</a>
+      <a href="#play">How to play</a>
+      <a href="#setup">Setup</a>
+      <a href="#structure">Structure</a>
+      <a href="#api">API</a>
+      <a href="#faq">Troubleshooting</a>
+      <a href="#team">Team</a>
+    </nav>
+    <a class="github-btn" href="https://github.com/ragibKhandoker/3D--Alien-Shooting-Tank" target="_blank" rel="noopener" title="View on GitHub" aria-label="View the project on GitHub">
+      <svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+    </a>
+    <button class="theme-btn" id="themeBtn" title="Toggle light / dark">🌙</button>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section id="home" class="hero">
+    <div class="hero-text reveal">
+      <span class="tag">Python · OpenGL · Flask · AngularJS · PostgreSQL</span>
+      <h1>Tank Survival <span class="accent">3D</span></h1>
+      <p>A 3D tank shooter built with <b>Python + OpenGL</b>, launched from a website with
+        <b>accounts, difficulty levels and a global leaderboard</b>. Drive through a city,
+        blast alien waves, collect power-ups and survive as long as you can.</p>
+      <div class="hero-buttons">
+        <a href="#setup" class="btn primary">Get started</a>
+        <a href="#play" class="btn">How to play</a>
+      </div>
+      <div class="stats">
+        <div><strong data-count="3">0</strong><span>Difficulty levels</span></div>
+        <div><strong data-count="5">0</strong><span>Lives</span></div>
+        <div><strong data-count="11">0</strong><span>API endpoints</span></div>
+        <div><strong data-count="13">0</strong><span>Controls</span></div>
+      </div>
+    </div>
+    <div class="hero-img reveal">
+      <img src="assets/gameplay.jpg" alt="Gameplay screenshot of Tank Survival 3D">
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ===== Overview ===== -->
+    <section id="overview" class="reveal">
+      <h2>Overview</h2>
+      <p class="lead">This project has three parts that work together on one Windows PC:</p>
+      <div class="cards three">
+        <div class="card">
+          <div class="icon">🎮</div>
+          <h3>The game</h3>
+          <p>A desktop program (<code>First Program/project.py</code>) written with PyOpenGL and freeglut. Sound is played with pygame.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🌐</div>
+          <h3>The website</h3>
+          <p>An AngularJS 1.8 app where players register, log in, pick a difficulty, start the game and see the leaderboard.</p>
+        </div>
+        <div class="card">
+          <div class="icon">🗄️</div>
+          <h3>Backend + database</h3>
+          <p>A Flask API that handles accounts, launches the game and saves scores to a Neon PostgreSQL database.</p>
+        </div>
+      </div>
+      <div class="note">⚠️ The game is a desktop program. It opens in a window on the computer where the backend runs,
+        so the website is meant to be used on the same PC (<code>http://127.0.0.1:4200</code>).</div>
+    </section>
+
+    <!-- ===== Features ===== -->
+    <section id="features" class="reveal">
+      <h2>Features</h2>
+      <div class="tabs" data-tabs>
+        <div class="tab-buttons">
+          <button class="active" data-tab="f-game">Game</button>
+          <button data-tab="f-web">Website</button>
+          <button data-tab="f-tech">Tech stack</button>
+        </div>
+        <div class="tab-panel active" id="f-game">
+          <ul class="feature-list">
+            <li>🌆 3D city with buildings, trees, roads and day / evening lighting</li>
+            <li>🚀 Drive, steer, brake, boost and jump over aliens</li>
+            <li>💥 Every F press (or left click) fires a shell instantly, and shells hit reliably even at high speed</li>
+            <li>👾 Alien waves with Easy / Medium / Hard difficulty</li>
+            <li>🔵 Blue power-up balls (+10 points)</li>
+            <li>🎯 HUD: score, lives, speed, boost bar, shell status and keys that light up when pressed</li>
+            <li>⏸️ Pause / resume with P or Esc</li>
+            <li>🔊 Cannon, engine (follows your speed), explosions, crash, power-up and game-over sounds (M to mute)</li>
+          </ul>
+        </div>
+        <div class="tab-panel" id="f-web">
+          <ul class="feature-list">
+            <li>🔐 Register / log in: passwords are hashed and login uses signed tokens</li>
+            <li>🎚️ Choose a difficulty, then start the game with one click</li>
+            <li>📊 Your stats: best score, games played, average and global rank</li>
+            <li>🏆 Leaderboard with a gold / silver / bronze podium, filtered by difficulty</li>
+            <li>🕓 "My recent games" history</li>
+            <li>📱 Works on desktop and mobile screens</li>
+          </ul>
+        </div>
+        <div class="tab-panel" id="f-tech">
+          <div class="chips">
+            <span>Python 3</span><span>PyOpenGL</span><span>freeglut</span><span>pygame</span>
+            <span>Flask</span><span>AngularJS 1.8</span><span>Node.js (dev server)</span>
+            <span>PostgreSQL</span><span>Neon</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Architecture ===== -->
+    <section id="architecture" class="reveal">
+      <h2>How it works</h2>
+      <div class="flow">
+        <div class="node">🌐<b>Browser</b><small>AngularJS · port 4200</small></div>
+        <div class="arrow">→<small>/api/…</small></div>
+        <div class="node">🐍<b>Flask backend</b><small>port 5000</small></div>
+        <div class="arrow">→<small>users, scores</small></div>
+        <div class="node">🗄️<b>Neon PostgreSQL</b><small>cloud database</small></div>
+      </div>
+      <ol class="steps">
+        <li><b>Register or log in</b>: Flask returns a token.</li>
+        <li>The website stores the token and sends it as <code>Authorization: Bearer &lt;token&gt;</code> on every request.</li>
+        <li>The Play page is only open to logged-in users. Pick a difficulty and click <b>Start game</b>.</li>
+        <li>Flask starts <code>project.py</code> and the game window opens on the same PC.</li>
+        <li>On game over, the game sends its score with a secret session id, and Flask saves it to that user.</li>
+        <li>The leaderboard and "My recent games" refresh automatically.</li>
+      </ol>
+    </section>
+
+    <!-- ===== How to play ===== -->
+    <section id="play" class="reveal">
+      <h2>How to play</h2>
+      <p class="lead">Shoot aliens for points, jump over the ones you can't stop and grab the blue balls.
+        Bumping into an alien costs a life. Lose all 5 and the game is over.</p>
+
+      <h3>Controls <small class="hint">(press a key on your keyboard to highlight it)</small></h3>
+      <div class="keys" id="keys">
+        <div class="key" data-keys="w"><kbd>W</kbd><span>Accelerate</span></div>
+        <div class="key" data-keys="s"><kbd>S</kbd><span>Reverse</span></div>
+        <div class="key" data-keys="a d"><kbd>A / D</kbd><span>Steer left / right</span></div>
+        <div class="key" data-keys=" "><kbd>Space</kbd><span>Brake</span></div>
+        <div class="key" data-keys="f"><kbd>F / Click</kbd><span>Fire a shell</span></div>
+        <div class="key" data-keys="j"><kbd>J</kbd><span>Jump over aliens</span></div>
+        <div class="key" data-keys="1"><kbd>1</kbd><span>Boost</span></div>
+        <div class="key" data-keys="g h"><kbd>G / H</kbd><span>1st / 3rd-person view</span></div>
+        <div class="key" data-keys="arrowleft arrowright arrowup arrowdown"><kbd>← → ↑ ↓</kbd><span>Rotate camera</span></div>
+        <div class="key" data-keys="c"><kbd>C</kbd><span>Day / evening</span></div>
+        <div class="key" data-keys="p escape"><kbd>P / Esc</kbd><span>Pause / resume</span></div>
+        <div class="key" data-keys="r"><kbd>R</kbd><span>Restart</span></div>
+        <div class="key" data-keys="m"><kbd>M</kbd><span>Sound on / off</span></div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h3>Scoring</h3>
+          <table>
+            <tr><th>Event</th><th>Points</th></tr>
+            <tr><td>Alien destroyed</td><td class="good">+15</td></tr>
+            <tr><td>Blue power-up collected</td><td class="good">+10</td></tr>
+            <tr><td>Crashing into an alien</td><td class="bad">−1 life</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Difficulty</h3>
+          <div class="diff-buttons">
+            <button class="easy active" data-diff="easy">🟢 Easy</button>
+            <button class="medium" data-diff="medium">🟡 Medium</button>
+            <button class="hard" data-diff="hard">🔴 Hard</button>
+          </div>
+          <div class="diff-bars" id="diffBars"></div>
+          <p class="small">To change these numbers, edit <code>DIFFICULTY_SETTINGS</code> near the top of <code>First Program/project.py</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Setup ===== -->
+    <section id="setup" class="reveal">
+      <h2>Setup and running</h2>
+
+      <h3>Requirements</h3>
+      <table>
+        <tr><th>What</th><th>Version</th></tr>
+        <tr><td>Windows</td><td>10 or 11</td></tr>
+        <tr><td>Python</td><td>3.10 or newer (tick "Add Python to PATH")</td></tr>
+        <tr><td>Node.js</td><td>18 or newer (LTS)</td></tr>
+        <tr><td>Git</td><td>any</td></tr>
+        <tr><td>Neon account</td><td>free, at neon.tech</td></tr>
+      </table>
+
+      <h3>First time only</h3>
+      <div class="timeline">
+        <div class="t-item">
+          <h4>1. Download the project</h4>
+          <pre><code>git clone https://github.com/ragibKhandoker/3D--Alien-Shooting-Tank.git
+cd 3D--Alien-Shooting-Tank</code></pre>
+        </div>
+        <div class="t-item">
+          <h4>2. Create the database on Neon</h4>
+          <p>Sign up at neon.tech, click <b>New Project</b>, then <b>Connect</b>, and copy the connection string.
+            Keep it secret: it contains your database password. Tables are created automatically.</p>
+        </div>
+        <div class="t-item">
+          <h4>3. Set up the backend (Python)</h4>
+          <pre><code>cd backend
+python -m venv venv
+venv\Scripts\python -m pip install -r requirements.txt</code></pre>
+        </div>
+        <div class="t-item">
+          <h4>4. Create <code>backend\.env</code></h4>
+          <pre><code>Copy-Item .env.example .env
+venv\Scripts\python -c "import secrets; print(secrets.token_hex(32))"</code></pre>
+          <p>Open <code>.env</code> and fill in <code>DATABASE_URL</code> (your Neon string) and <code>SECRET_KEY</code> (the random text printed above).</p>
+        </div>
+        <div class="t-item">
+          <h4>5. Set up the frontend (Node.js)</h4>
+          <pre><code>cd ..\frontend
+npm install</code></pre>
+        </div>
+      </div>
+
+      <h3>Every time</h3>
+      <pre><code>cd 3D--Alien-Shooting-Tank\frontend
+npm start</code></pre>
+      <p>This starts the <b>Flask backend</b> on <code>http://127.0.0.1:5000</code> and the <b>website</b> on
+        <code>http://127.0.0.1:4200</code>. The browser opens by itself. Stop both with <kbd>Ctrl</kbd> + <kbd>C</kbd>.</p>
+
+      <h3>npm commands</h3>
+      <table>
+        <tr><th>Command</th><th>What it does</th></tr>
+        <tr><td><code>npm install</code></td><td>Install frontend packages (from the root: <code>npm run setup</code>)</td></tr>
+        <tr><td><code>npm start</code></td><td>Start the backend and the website, then open the browser</td></tr>
+        <tr><td><code>npm run dev</code> / <code>npm run server</code></td><td>Same as <code>npm start</code></td></tr>
+        <tr><td><code>npm run backend</code></td><td>Only the Flask backend</td></tr>
+        <tr><td><code>npm run frontend</code></td><td>Only the website (expects the backend on port 5000)</td></tr>
+      </table>
+
+      <h3>Configuration (<code>backend/.env</code>)</h3>
+      <table>
+        <tr><th>Variable</th><th>Default</th><th>What it does</th></tr>
+        <tr><td><code>DATABASE_URL</code> ✅</td><td>–</td><td>Neon / PostgreSQL connection string</td></tr>
+        <tr><td><code>SECRET_KEY</code> ✅</td><td>random on each start</td><td>Signs login tokens. If empty, everyone is logged out on every restart</td></tr>
+        <tr><td><code>FLASK_PORT</code></td><td>5000</td><td>Backend port</td></tr>
+        <tr><td><code>FLASK_HOST</code></td><td>127.0.0.1</td><td>127.0.0.1 = this PC only</td></tr>
+        <tr><td><code>FLASK_DEBUG</code></td><td>0</td><td>1 shows detailed error pages during development</td></tr>
+        <tr><td><code>GAME_DIR</code></td><td>../First Program</td><td>Folder that contains the game</td></tr>
+        <tr><td><code>GAME_FILE</code></td><td>project.py</td><td>Game file to launch</td></tr>
+      </table>
+    </section>
+
+    <!-- ===== Structure ===== -->
+    <section id="structure" class="reveal">
+      <h2>Project structure</h2>
+      <p class="lead">Click a folder to open or close it.</p>
+      <ul class="tree">
+        <li class="folder open"><span>📁 3D--Alien-Shooting-Tank/</span>
+          <ul>
+            <li class="folder"><span>📁 First Program/</span>
+              <ul>
+                <li><span>📄 project.py</span><em>the game (OpenGL)</em></li>
+                <li><span>📄 game_sound.py</span><em>sound effects (pygame)</em></li>
+                <li><span>📁 sounds/</span><em>WAV files + generate_sounds.py</em></li>
+                <li><span>📁 OpenGL/</span><em>bundled PyOpenGL with freeglut DLLs</em></li>
+              </ul>
+            </li>
+            <li class="folder"><span>📁 backend/</span>
+              <ul>
+                <li><span>📄 app.py</span><em>Flask routes + startup checks</em></li>
+                <li><span>📄 auth.py</span><em>password hashing, login tokens</em></li>
+                <li><span>📄 database.py</span><em>PostgreSQL queries</em></li>
+                <li><span>📄 game_runner.py</span><em>starts / stops the game process</em></li>
+                <li><span>📄 game_launcher.py</span><em>runs the game in its own terminal</em></li>
+                <li><span>📄 config.py</span><em>reads backend/.env</em></li>
+                <li><span>📄 requirements.txt</span><em>Python packages</em></li>
+                <li><span>📄 .env.example</span><em>template for backend/.env</em></li>
+              </ul>
+            </li>
+            <li class="folder"><span>📁 frontend/</span>
+              <ul>
+                <li><span>📄 index.html</span><em>page shell + navigation</em></li>
+                <li><span>📁 views/</span><em>play.html, login.html, register.html</em></li>
+                <li><span>📄 js/app.js</span><em>AngularJS app (routes, API calls, controllers)</em></li>
+                <li><span>📄 css/style.css</span><em>styles</em></li>
+                <li><span>📄 scripts/serve.js</span><em>dev server (/api → Flask, opens the browser)</em></li>
+                <li><span>📄 package.json</span><em>npm scripts</em></li>
+              </ul>
+            </li>
+            <li class="folder"><span>📁 database/</span>
+              <ul>
+                <li><span>📄 schema.sql</span><em>tables (applied automatically)</em></li>
+              </ul>
+            </li>
+            <li class="folder"><span>📁 Description/</span>
+              <ul>
+                <li><span>📄 index.html, style.css, script.js</span><em>this description website</em></li>
+              </ul>
+            </li>
+            <li><span>📄 package.json</span><em>lets npm commands work from the root</em></li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== API ===== -->
+    <section id="api" class="reveal">
+      <h2>API reference</h2>
+      <input type="search" id="apiSearch" placeholder="Filter endpoints… (e.g. scores, POST)">
+      <table id="apiTable">
+        <tr><th>Method</th><th>Path</th><th>Login</th><th>Body / query</th></tr>
+        <tr><td><span class="m post">POST</span></td><td><code>/api/auth/register</code></td><td>–</td><td><code>{ username, email, password }</code></td></tr>
+        <tr><td><span class="m post">POST</span></td><td><code>/api/auth/login</code></td><td>–</td><td><code>{ username (or email), password }</code></td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/api/auth/me</code></td><td>✔</td><td>–</td></tr>
+        <tr><td><span class="m post">POST</span></td><td><code>/api/game/start</code></td><td>✔</td><td><code>{ difficulty: "easy" | "medium" | "hard" }</code></td></tr>
+        <tr><td><span class="m post">POST</span></td><td><code>/api/game/stop</code></td><td>✔</td><td>–</td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/api/game/status</code></td><td>–</td><td>–</td></tr>
+        <tr><td><span class="m post">POST</span></td><td><code>/api/scores</code></td><td>game session</td><td><code>{ session_id, score, duration_seconds }</code></td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/api/scores/top</code></td><td>–</td><td><code>?limit=10&amp;difficulty=hard</code></td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/api/scores/me</code></td><td>✔</td><td>–</td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/api/scores/me/stats</code></td><td>✔</td><td>–</td></tr>
+        <tr><td><span class="m get">GET</span></td><td><code>/api/health</code></td><td>–</td><td>–</td></tr>
+      </table>
+      <p class="small">"Login" means the request carries <code>Authorization: Bearer &lt;token&gt;</code> from <code>/api/auth/login</code>.</p>
+    </section>
+
+    <!-- ===== Troubleshooting ===== -->
+    <section id="faq" class="reveal">
+      <h2>Troubleshooting</h2>
+      <div class="accordion">
+        <details><summary><code>npm error enoent Could not read package.json</code></summary>
+          <p>You ran npm in the wrong folder. Go to <code>frontend</code> (or the project root) and run <code>npm start</code> again.</p></details>
+        <details><summary>"Backend is offline" on the website</summary>
+          <p>The Flask backend isn't running. Run <code>npm start</code> in <code>frontend</code> and read the <code>[backend]</code> lines for an error. The page reconnects by itself.</p></details>
+        <details><summary><code>DATABASE_URL is missing</code> or the Neon connection failed</summary>
+          <p>Check <code>backend\.env</code>: the connection string must be complete, on one line, without quotes, and end with <code>?sslmode=require</code>. Then restart.</p></details>
+        <details><summary>Port 5000 is busy</summary>
+          <p>Close the other terminal running the project (Ctrl + C), or set <code>FLASK_PORT=5001</code> in <code>backend\.env</code>.</p></details>
+        <details><summary><code>'python' is not recognized</code></summary>
+          <p>Reinstall Python, tick "Add Python to PATH", then open a new PowerShell window.</p></details>
+        <details><summary>I clicked Start game but nothing appeared</summary>
+          <p>Look in the taskbar for <b>Tank Raider</b>: the window may be behind the browser. If the site says the game closed right after starting, the reason is in <code>backend\game.log</code>.</p></details>
+        <details><summary>No sound</summary>
+          <p>Check that the speakers aren't muted and that you didn't press M. If the game prints <code>Sound disabled</code>, reinstall the backend packages.</p></details>
+        <details><summary>Logged out after every restart</summary>
+          <p>Set <code>SECRET_KEY</code> in <code>backend\.env</code> (setup step 4).</p></details>
+      </div>
+    </section>
+
+    <!-- ===== Team ===== -->
+    <section id="team" class="reveal">
+      <h2>Team</h2>
+      <div class="cards three">
+        <a class="card person" href="https://github.com/safinahmedtonmoy7860/Car-Game" target="_blank" rel="noopener">
+          <div class="avatar">SA</div><h3>Safin Ahmed Tonmoy</h3><p>GitHub ↗</p></a>
+        <a class="card person" href="https://github.com/shamso-github" target="_blank" rel="noopener">
+          <div class="avatar">SR</div><h3>Shams Rubaiat Shammo</h3><p>GitHub ↗</p></a>
+        <a class="card person" href="https://github.com/ragibKhandoker" target="_blank" rel="noopener">
+          <div class="avatar">KR</div><h3>Khandoker Md. Ragib Ahsan</h3><p>GitHub ↗</p></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>🛡️ Tank Survival 3D: project description</p>
+    <a href="#home">Back to top ↑</a>
+  </footer>
+
+  <button id="toTop" aria-label="Back to top">↑</button>
+  <script src="script.js"></script>
+</body>
+</html>
